@@ -19,8 +19,8 @@ public class Health : MonoBehaviour
     void Start()
     {
         IsWin = false;
-        slider.value = Points;
-        Points = 200;
+        slider.value = Points/100;
+        Points = 100;
         Score= 0;
        
     }
@@ -30,10 +30,10 @@ public class Health : MonoBehaviour
     {
         Healthy.text = "HP: " + Mathf.Round(Points).ToString();
         Combotext.text = "Combo " + Mathf.Round(Score).ToString();
-        slider.value = Points / 200f;
+        slider.value = Points;
        
        
-        if(Points == 0)
+        if(Points <= 0)
         {
             SceneManager.LoadScene("Win");
         }

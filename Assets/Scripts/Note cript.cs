@@ -34,8 +34,12 @@ public class Notecript : MonoBehaviour
         {
             IsDestroyed = true;
             Destroy(gameObject);
-            health.Points -= 1;
+            health.Points -= 2;
             Combo.Score += 1;
+        }
+        if(health.Points <= 50)
+        {
+            Movementspeed = 40f;
         }
         
     }

@@ -667,15 +667,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: The Fight of Forever's Horizon
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294572537
+  m_fontColor: {r: 0.97735846, g: 0.97735846, b: 0.97735846, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -879,15 +879,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: How To Play
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294507001
+  m_fontColor: {r: 0.97647065, g: 0.97647065, b: 0.9725491, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1095,15 +1095,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Play
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294507001
+  m_fontColor: {r: 0.97647065, g: 0.97647065, b: 0.9725491, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

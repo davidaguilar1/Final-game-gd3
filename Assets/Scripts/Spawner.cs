@@ -49,7 +49,7 @@ public class Spawner : MonoBehaviour
             Instantiate(Square, transform.position, transform.rotation, transform);
             SpawnRate = Random.Range(MinSpawnInterval, MaxSpawnInterval);
         }
-        if( HP.Points <= 100 && !hasRunBelow50)
+        if( HP.Points <= 50 && !hasRunBelow50)
         {
             Debug.Log("Below 50");
             StartCoroutine(Below50());

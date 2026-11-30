@@ -1,13 +1,10 @@
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Playermovments : MonoBehaviour
 {
-    public GameObject LeftLane;
-    public GameObject RightLane;
-    public GameObject Middlelane;
-    public GameObject Note;
-    public float jumppower = 3;
+    public Transform Player;
     
     public float playerpos;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,24 +19,18 @@ public class Playermovments : MonoBehaviour
     void Update()
     {
 
-        if (Input.GetKey(KeyCode.Space))
+        if (Keyboard.current.aKey.isPressed)
         {
-            transform.position += Vector3.up * jumppower * Time.deltaTime;
+            Player.transform.position = new Vector3(-5, 0.09f, -10);
         }
-        if (Input.GetKeyDown(KeyCode.A))
+        if (Keyboard.current.sKey.isPressed)
         {
-            transform.position = LeftLane.transform.position;
-           
+            Player.transform.position = new Vector3(0, 0.09f, -10);
         }
-        if (Input.GetKeyDown(KeyCode.S))
+        if (Keyboard.current.dKey.isPressed)
         {
-            transform.position = Middlelane.transform.position;
+            Player.transform.position = new Vector3(5, 0.09f, -10);
         }
-        if (Input.GetKeyDown(KeyCode.D))
-        {
-            transform.position = RightLane.transform.position;
-        }
-
        
     }
 
