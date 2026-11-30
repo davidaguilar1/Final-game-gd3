@@ -8,33 +8,36 @@ using System.Threading;
 
 public class Spawner : MonoBehaviour
 {
-    public Shader water;
+    public GameObject water;
     public AudioSource Bossmusic;
     public AudioSource Normal;
-    public GameObject Square;
+    public GameObject coin;
     public Health HP;
     public PlayerHealth PlayerHP;
     public float Lefttimer;
     public float MidTimer;
     public float Righttimer;
-    private float MaxSpawnInterval = 4f;
-    private float MinSpawnInterval = 0f;
-    private float SpawnRate;
+    private float SpawnGap = 0.5f;
+    private float SpawnGapTimer;
+    private float LeftSpawnInter;
+    private float MidSpawnInter;
+    private float RightSpawnInter;
+
+
     public TMP_Text below50;
     public Health IsWin;
     public bool hasRunBelow50 = false;
 
-    public static bool didChangeWater;
-    public static bool didmusicplay;
-    //material handling
-    public MeshRenderer waterMesh;
-    public Material normalMaterial, scaryMaterial;
+    public Material firstSkybox;
+    public Material secondSkybox;
     void Start()
     {
         
         HP = FindAnyObjectByType<Health>();
         PlayerHP = FindAnyObjectByType<PlayerHealth>();
-        SpawnRate = Random.Range(MinSpawnInterval, MaxSpawnInterval);
+        LeftSpawnInter = Random.Range(1, 4);
+        MidSpawnInter = Random.Range(1, 4);
+        RightSpawnInter = Random.Range(1, 5);
         below50.enabled = false;
         Bossmusic.Stop();
         Normal.Play();
@@ -47,19 +50,44 @@ public class Spawner : MonoBehaviour
         Lefttimer += Time.deltaTime;
         MidTimer += Time.deltaTime;
         Righttimer += Time.deltaTime;
+        SpawnGapTimer += Time.deltaTime;
 
-        Lefttimer += Time.deltaTime;
-        if (Lefttimer >= SpawnRate)
+        if(Lefttimer >= LeftSpawnInter && SpawnGapTimer >= SpawnGap)
         {
-            Lefttimer = 0f;
-            Instantiate(Square, transform.position, transform.rotation, transform);
-            SpawnRate = Random.Range(MinSpawnInterval, MaxSpawnInterval);
+          Vector3 LeftSpawnPos = new Vector3(-5, 1.5f, 72);
+            
+            Instantiate(coin, LeftSpawnPos, transform.rotation);
+            Lefttimer = 0;
+            SpawnGapTimer = 0;
+            LeftSpawnInter = Random.Range(1, 4);
         }
-        if( HP.Points <= 50 && !hasRunBelow50)
+        if(MidTimer>= MidSpawnInter && SpawnGapTimer >= SpawnGap)
+        {
+            Vector3 MidSpawnPos = new Vector3(0, 1.5f, 72);
+            Instantiate(coin, MidSpawnPos, transform.rotation);
+            MidTimer = 0;
+            SpawnGapTimer = 0;
+            MidSpawnInter = Random.Range(1, 4);
+        }
+        if(Righttimer >= RightSpawnInter && SpawnGapTimer >= SpawnGap)
+        {
+            Vector3 RightSpawnPos = new Vector3(5, 1.5f, 72);
+            Instantiate(coin, RightSpawnPos, transform.rotation);
+            Righttimer = 0;
+            SpawnGapTimer = 0f;
+            RightSpawnInter = Random.Range(1, 5);
+
+        }
+        if (HP.Points <= 50 && !hasRunBelow50)
         {
             Debug.Log("Below 50");
+
+            RenderSettings.skybox = secondSkybox;
+            DynamicGI.UpdateEnvironment();
+
             StartCoroutine(Below50());
             hasRunBelow50 = true;
+            SpawnGap = 0.25f;
         }
         if (PlayerHP.PlayerHealthPoints == 0)
         {
@@ -86,15 +114,8 @@ public class Spawner : MonoBehaviour
     {
         Normal.Stop();
         below50.enabled = true;
-        if (!Spawner.didChangeWater)
-        {
-            waterMesh.material = scaryMaterial;
-            Spawner.didChangeWater = true;
-        }
-       
-            Bossmusic.Play(2);
-            
-        
+        Bossmusic.Play(2);
+        water.SetActive(false);
         Notecript[] holder = FindObjectsByType<Notecript>(FindObjectsSortMode.None);
         foreach (Notecript note in holder)
         {
@@ -102,12 +123,12 @@ public class Spawner : MonoBehaviour
         }
         yield return new WaitForSeconds(3);
        below50.enabled = false;
-        Debug.Log("Above 50");
+        
         foreach (Notecript note in holder)
         {
-            Destroy(note.gameObject);
+            note.gameObject.SetActive(true);
         }
+
         
-        MaxSpawnInterval = 3;
     }
 }

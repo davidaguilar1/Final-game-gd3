@@ -13,7 +13,7 @@ public class ComboScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (IfNoteDes.Square)
+        if (IfNoteDes.coin)
         {
             Combo.text = "Combo " + Mathf.Round(1).ToString();
         }

@@ -7,7 +7,7 @@ public class Notecript : MonoBehaviour
 
     public TMP_Text Health;
 
-    public float Movementspeed;
+    private float Movementspeed;
   
     public bool IsDestroyed = false;
     
