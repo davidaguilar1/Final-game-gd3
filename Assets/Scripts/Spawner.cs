@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
+using System.Threading;
 
 
 public class Spawner : MonoBehaviour
@@ -12,15 +13,16 @@ public class Spawner : MonoBehaviour
     public AudioSource Normal;
     public GameObject Square;
     public Health HP;
-    public Notecript Move;
     public PlayerHealth PlayerHP;
-    public float timer = 0f;
+    public float Lefttimer;
+    public float MidTimer;
+    public float Righttimer;
     private float MaxSpawnInterval = 4f;
     private float MinSpawnInterval = 0f;
     private float SpawnRate;
     public TMP_Text below50;
     public Health IsWin;
-    private bool hasRunBelow50 = false;
+    public bool hasRunBelow50 = false;
 
     public static bool didChangeWater;
     public static bool didmusicplay;
@@ -42,10 +44,14 @@ public class Spawner : MonoBehaviour
     void Update()
     {
 
-        timer += Time.deltaTime;
-        if (timer >= SpawnRate)
+        Lefttimer += Time.deltaTime;
+        MidTimer += Time.deltaTime;
+        Righttimer += Time.deltaTime;
+
+        Lefttimer += Time.deltaTime;
+        if (Lefttimer >= SpawnRate)
         {
-            timer = 0f;
+            Lefttimer = 0f;
             Instantiate(Square, transform.position, transform.rotation, transform);
             SpawnRate = Random.Range(MinSpawnInterval, MaxSpawnInterval);
         }
@@ -59,6 +65,7 @@ public class Spawner : MonoBehaviour
         {
             StartCoroutine(gameOver());
         }
+        
     }
     private IEnumerator gameOver()
     {
@@ -101,7 +108,6 @@ public class Spawner : MonoBehaviour
             Destroy(note.gameObject);
         }
         
-        Move.Movementspeed = 50;
         MaxSpawnInterval = 3;
     }
 }

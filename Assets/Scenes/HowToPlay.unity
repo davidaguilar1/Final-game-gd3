@@ -329,17 +329,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Be awear when Health gets low
+  m_text: Be aware when Health gets low
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -525,7 +525,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -382.9843, y: 255}
+  m_AnchoredPosition: {x: -351, y: 255}
   m_SizeDelta: {x: 131.7113, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1151199889
@@ -693,15 +693,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'How To Play:'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -932,7 +932,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -23.8757, y: -61.452}
+  m_AnchoredPosition: {x: -23.8757, y: -37}
   m_SizeDelta: {x: 51.4107, y: 107.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1517790444
@@ -1034,15 +1034,15 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1169,17 +1169,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press ASD to switch between lanes and collect notes
+  m_text: Press ASD to switch between lanes and collect bars to damge the boss
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
-  m_sharedMaterial: {fileID: 3570140112103423135, guid: 37e7ad19c610ebb40811221a10050015, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
+  m_sharedMaterial: {fileID: 4156011622543510939, guid: 14e65d463f5d0e24aad8e47073f92f02, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
