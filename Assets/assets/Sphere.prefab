@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 6360899538218214928}
   - component: {fileID: 2353963680640844248}
   - component: {fileID: 957617941559611950}
-  - component: {fileID: 4811393560275272562}
   - component: {fileID: 6807919772042386933}
+  - component: {fileID: -1373011978018496031}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Note
@@ -4919,23 +4919,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!114 &4811393560275272562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2564690086201364118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d2d447f2a2b57041832bdc548c17195, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Notecript
-  Health: {fileID: 0}
-  IsDestroyed: 0
-  health: {fileID: 0}
-  Combo: {fileID: 0}
-  Below50: {fileID: 0}
 --- !u!54 &6807919772042386933
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4963,3 +4946,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-1373011978018496031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2564690086201364118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f50973e8ee533154e88f286ef7634bf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

@@ -25,7 +25,9 @@ public class Miss : MonoBehaviour
        PlayHP.PlayerHealthPoints -= 1;
         Damagetaken.TookDamage += 1;
         Combos.Score = 0;
-       
-        
+        Combos.Combo = 0;
+        Object.Destroy(other.gameObject);
+
+
     }
 }

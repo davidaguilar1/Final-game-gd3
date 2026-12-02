@@ -19,9 +19,9 @@ public class Spawner : MonoBehaviour
     public float Righttimer;
     private float SpawnGap = 0.5f;
     private float SpawnGapTimer;
-    private float LeftSpawnInter;
-    private float MidSpawnInter;
-    private float RightSpawnInter;
+    public float LeftSpawnInter;
+    public float MidSpawnInter;
+    public float RightSpawnInter;
 
 
     public TMP_Text below50;
@@ -46,22 +46,40 @@ public class Spawner : MonoBehaviour
 
     void Update()
     {
+        if(hasRunBelow50 == false)
+        {
+            StartCoroutine(SpawnNotes());
 
+        }
+        if (hasRunBelow50 == true)
+        {
+            StopCoroutine(SpawnNotes());
+            StartCoroutine(Below50());
+        }
+        if (PlayerHP.PlayerHealthPoints == 0)
+        {
+            StartCoroutine(gameOver());
+        }
+
+    }
+    private IEnumerator SpawnNotes()
+    {
+        yield return null;
         Lefttimer += Time.deltaTime;
         MidTimer += Time.deltaTime;
         Righttimer += Time.deltaTime;
         SpawnGapTimer += Time.deltaTime;
 
-        if(Lefttimer >= LeftSpawnInter && SpawnGapTimer >= SpawnGap)
+        if (Lefttimer >= LeftSpawnInter && SpawnGapTimer >= SpawnGap)
         {
-          Vector3 LeftSpawnPos = new Vector3(-5, 1.5f, 72);
-            
+            Vector3 LeftSpawnPos = new Vector3(-5, 1.5f, 72);
+
             Instantiate(coin, LeftSpawnPos, transform.rotation);
             Lefttimer = 0;
             SpawnGapTimer = 0;
             LeftSpawnInter = Random.Range(1, 4);
         }
-        if(MidTimer>= MidSpawnInter && SpawnGapTimer >= SpawnGap)
+        if (MidTimer >= MidSpawnInter && SpawnGapTimer >= SpawnGap)
         {
             Vector3 MidSpawnPos = new Vector3(0, 1.5f, 72);
             Instantiate(coin, MidSpawnPos, transform.rotation);
@@ -69,7 +87,7 @@ public class Spawner : MonoBehaviour
             SpawnGapTimer = 0;
             MidSpawnInter = Random.Range(1, 4);
         }
-        if(Righttimer >= RightSpawnInter && SpawnGapTimer >= SpawnGap)
+        if (Righttimer >= RightSpawnInter && SpawnGapTimer >= SpawnGap)
         {
             Vector3 RightSpawnPos = new Vector3(5, 1.5f, 72);
             Instantiate(coin, RightSpawnPos, transform.rotation);
@@ -78,7 +96,7 @@ public class Spawner : MonoBehaviour
             RightSpawnInter = Random.Range(1, 5);
 
         }
-        if (HP.Points <= 50 && !hasRunBelow50)
+        if (HP.Points <= 190)
         {
             Debug.Log("Below 50");
 
@@ -86,22 +104,20 @@ public class Spawner : MonoBehaviour
             DynamicGI.UpdateEnvironment();
 
             StartCoroutine(Below50());
+
             hasRunBelow50 = true;
             SpawnGap = 0.25f;
+           
         }
-        if (PlayerHP.PlayerHealthPoints == 0)
-        {
-            StartCoroutine(gameOver());
-        }
-        
+      
     }
     private IEnumerator gameOver()
     {
         Debug.Log("Game Over");
         PlayerHP.GameOverText.enabled = true;
         Normal.Stop(); Bossmusic.Stop();
-        Notecript[] holder = FindObjectsByType<Notecript>(FindObjectsSortMode.None);
-        foreach (Notecript note in holder)
+        CoinMovement[] holder = FindObjectsByType<CoinMovement>(FindObjectsSortMode.None);
+        foreach (CoinMovement note in holder)
         {
             note.gameObject.SetActive(false);
         }
@@ -112,23 +128,51 @@ public class Spawner : MonoBehaviour
     }
     private IEnumerator Below50()
     {
-        Normal.Stop();
+        yield return null;
         below50.enabled = true;
-        Bossmusic.Play(2);
+        yield return new WaitForSeconds(3);
+        Normal.Stop();
+        Bossmusic.Play();
+        
         water.SetActive(false);
-        Notecript[] holder = FindObjectsByType<Notecript>(FindObjectsSortMode.None);
-        foreach (Notecript note in holder)
+        below50.enabled = false;
+        CoinMovement[] holder = FindObjectsByType<CoinMovement>(FindObjectsSortMode.None);
+        foreach (CoinMovement note in holder)
         {
             note.gameObject.SetActive(false);
+            
         }
-        yield return new WaitForSeconds(3);
-       below50.enabled = false;
         
-        foreach (Notecript note in holder)
+        foreach (CoinMovement note in holder)
         {
             note.gameObject.SetActive(true);
         }
+        if (Lefttimer >= LeftSpawnInter && SpawnGapTimer >= SpawnGap)
+        {
+            Vector3 LeftSpawnPos = new Vector3(-5, 1.5f, 72);
 
-        
+            Instantiate(coin, LeftSpawnPos, transform.rotation);
+            Lefttimer = 0;
+            SpawnGapTimer = 0;
+            LeftSpawnInter = Random.Range(0f, 2f);
+        }
+        if (MidTimer >= MidSpawnInter && SpawnGapTimer >= SpawnGap)
+        {
+            Vector3 MidSpawnPos = new Vector3(0, 1.5f, 72);
+            Instantiate(coin, MidSpawnPos, transform.rotation);
+            MidTimer = 0;
+            SpawnGapTimer = 0;
+            MidSpawnInter = Random.Range(0f, 2f);
+        }
+        if (Righttimer >= RightSpawnInter && SpawnGapTimer >= SpawnGap)
+        {
+            Vector3 RightSpawnPos = new Vector3(5, 1.5f, 72);
+            Instantiate(coin, RightSpawnPos, transform.rotation);
+            Righttimer = 0;
+            SpawnGapTimer = 0f;
+            RightSpawnInter = Random.Range(0f, 2f);
+
+        }
+
     }
 }
