@@ -26,7 +26,7 @@ public class CoinMovement : MonoBehaviour
         transform.position += Vector3.back * Movementspeed * Time.deltaTime;
         if (Below50.hasRunBelow50 == true)
         {
-            Movementspeed = 40f;
+            Movementspeed = 30f;
         }
 
     }

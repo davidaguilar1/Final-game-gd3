@@ -19,15 +19,15 @@ public class Playermovments : MonoBehaviour
     void Update()
     {
 
-        if (Keyboard.current.aKey.isPressed)
+        if (Keyboard.current.aKey.isPressed|| Keyboard.current.leftArrowKey.isPressed)
         {
             Player.transform.position = new Vector3(-5, 1f, -10);
         }
-        if (Keyboard.current.sKey.isPressed)
+        if (Keyboard.current.sKey.isPressed|| Keyboard.current.downArrowKey.isPressed)
         {
             Player.transform.position = new Vector3(0, 1f, -10);
         }
-        if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current.dKey.isPressed|| Keyboard.current.rightArrowKey.isPressed)
         {
             Player.transform.position = new Vector3(5, 1f, -10);
         }
