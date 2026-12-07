@@ -118,7 +118,7 @@ public class Spawner : MonoBehaviour
             RightSpawnInter = Random.Range(1, 5);
 
         }
-        if (HP.Points <= 100)
+        if (HP.Points <= 190)
         {
             Debug.Log("Below 50");
 

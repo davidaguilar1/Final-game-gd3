@@ -20,7 +20,7 @@ public class PlayerHealth : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        PlayerHealthPoints = 20;
+        PlayerHealthPoints = 50;
         PlayerHP.value = PlayerHealthPoints;
         below5.Stop();
         spawner = FindAnyObjectByType<Spawner>();
