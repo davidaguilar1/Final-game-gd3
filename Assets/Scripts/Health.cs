@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 
 public class Health : MonoBehaviour
 {
-
+    public AudioSource Slash;
     public TMP_Text Healthy;
     public TMP_Text Combotext;
     public TMP_Text firetext;
@@ -20,11 +20,12 @@ public class Health : MonoBehaviour
     public bool IsWin;
     public GameObject note;
     public float HighCombo;
+    public Spawner Below100;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         IsWin = false;
-        slider.value = Points/100;
+        slider.value = Points;
         Points = 200;
         Score= 0;
         firetext.enabled = false;
@@ -51,8 +52,18 @@ public class Health : MonoBehaviour
             Score = 0;
             Points -= 10;
             firetext.enabled = false;
+            Slash.Play();
+        }
+        else if (ChargeAtk.value == 10 && Keyboard.current.spaceKey.wasReleasedThisFrame && Below100.below50.enabled == true)
+        {
+            Score = 0;
+            Points -= 15;
+            firetext.enabled = false;
+            Slash.Play();
         }
        
+       
+
 
 
         if (Points <= 0)

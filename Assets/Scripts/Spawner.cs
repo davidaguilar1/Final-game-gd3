@@ -118,7 +118,7 @@ public class Spawner : MonoBehaviour
             RightSpawnInter = Random.Range(1, 5);
 
         }
-        if (HP.Points <= 190)
+        if (HP.Points <= 100)
         {
             Debug.Log("Below 50");
 
@@ -134,7 +134,7 @@ public class Spawner : MonoBehaviour
             StartCoroutine(Below50());
 
             hasRunBelow50 = true;
-            SpawnGap = 0.25f;
+            SpawnGap = 0.3f;
            
         }
       
@@ -157,11 +157,12 @@ public class Spawner : MonoBehaviour
     private IEnumerator Below50()
     {
         yield return null;
-        water.SetActive(false);
-        below50.enabled = true;
-        yield return new WaitForSeconds(3);
         Normal.Stop();
         Bossmusic.Play();
+        water.SetActive(false);
+        yield return new WaitForSeconds(1);
+        below50.enabled = true;
+        yield return new WaitForSeconds(3);
         below50.enabled = false;
 
     }

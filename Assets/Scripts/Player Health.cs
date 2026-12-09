@@ -32,7 +32,7 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         Playerhealth.text = "HP: " + Mathf.Round(PlayerHealthPoints).ToString();
-        PlayerHP.value = PlayerHealthPoints / 20f;
+        PlayerHP.value = PlayerHealthPoints;
         if(PlayerHealthPoints <= 5)
         {
             StartCoroutine(Below5());
